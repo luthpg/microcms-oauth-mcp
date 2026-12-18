@@ -4,7 +4,9 @@ import * as entrypoint from './src/index.ts' with { type: 'cf-worker' };
 export default defineConfig({
   worker: {
     name: 'microcms-oauth-mcp',
-    compatibilityDate: '2026-12-10',
+    compatibilityDate: '2026-12-18',
+    workersDev: false,
+    previewUrls: false,
     entrypoint,
     env: {
       // All deployment-specific / sensitive values are injected via Cloudflare Secrets (or .dev.vars locally)
