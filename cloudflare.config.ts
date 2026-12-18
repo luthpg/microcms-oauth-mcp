@@ -9,13 +9,11 @@ export default defineConfig({
     previewUrls: false,
     entrypoint,
     env: {
-      // All deployment-specific / sensitive values are injected via Cloudflare Secrets (or .dev.vars locally)
+      // Production secrets only (`bindings.secret()` is required on `cf deploy`).
+      // Local-only dev flags (DEV_BYPASS_AUTH / DEV_USER_EMAIL) live solely in .dev.vars.
       ACCESS_TEAM_DOMAIN: bindings.secret(),
       ACCESS_AUD: bindings.secret(),
       ALLOWED_EMAILS: bindings.secret(),
-      // Local dev only: unset in production (defaults to off); set "true" in local .dev.vars
-      DEV_BYPASS_AUTH: bindings.secret(),
-      DEV_USER_EMAIL: bindings.secret(),
       // JSON array of TenantConfig objects (keeps serviceDomains and user lists out of git)
       MICROCMS_TENANTS_JSON: bindings.secret(),
       // JSON object mapping tenant id -> X-MICROCMS-API-KEY

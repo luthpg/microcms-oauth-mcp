@@ -36,9 +36,10 @@ export const accessAuthMiddleware: MiddlewareHandler<{
   Bindings: Env;
   Variables: AppVariables;
 }> = async (c, next) => {
-  // Explicit local development bypass (must be enabled via .dev.vars)
-  if (String(c.env.DEV_BYPASS_AUTH ?? '').trim().toLowerCase() === 'true') {
-    const devEmail = (c.env.DEV_USER_EMAIL || 'dev@localhost')
+  // Explicit local development bypass (loaded from .dev.vars locally; not a required prod secret)
+  const rawEnv = c.env as unknown as Record<string, string | undefined>;
+  if (String(rawEnv.DEV_BYPASS_AUTH ?? '').trim().toLowerCase() === 'true') {
+    const devEmail = (rawEnv.DEV_USER_EMAIL || 'dev@localhost')
       .trim()
       .toLowerCase();
     if (!isEmailAllowed(devEmail, c.env.ALLOWED_EMAILS)) {

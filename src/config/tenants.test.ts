@@ -11,8 +11,6 @@ function makeEnv(overrides: Partial<Env> = {}): Env {
     ACCESS_TEAM_DOMAIN: 'team.cloudflareaccess.com',
     ACCESS_AUD: 'aud-123',
     ALLOWED_EMAILS: '',
-    DEV_BYPASS_AUTH: 'false',
-    DEV_USER_EMAIL: '',
     MICROCMS_TENANTS_JSON: JSON.stringify([
       {
         id: 'corp',

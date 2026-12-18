@@ -60,17 +60,20 @@ function makeTestApp() {
   return app;
 }
 
-function makeEnv(overrides: Partial<Env> = {}): Env {
+type TestEnv = Env & {
+  DEV_BYPASS_AUTH?: string;
+  DEV_USER_EMAIL?: string;
+};
+
+function makeEnv(overrides: Partial<TestEnv> = {}): Env {
   return {
     ACCESS_TEAM_DOMAIN: 'myteam.cloudflareaccess.com',
     ACCESS_AUD: 'test-aud-tag',
     ALLOWED_EMAILS: '',
-    DEV_BYPASS_AUTH: 'false',
-    DEV_USER_EMAIL: '',
     MICROCMS_TENANTS_JSON: '[]',
     MICROCMS_API_KEYS_JSON: '{}',
     ...overrides,
-  };
+  } as Env;
 }
 
 afterEach(() => {
@@ -85,7 +88,7 @@ describe('accessAuthMiddleware', () => {
       '/protected',
       {},
       makeEnv({
-        DEV_BYPASS_AUTH: 'true' as Env['DEV_BYPASS_AUTH'],
+        DEV_BYPASS_AUTH: 'true',
         DEV_USER_EMAIL: 'Dev@Example.com',
         ALLOWED_EMAILS: 'dev@example.com',
       }),
@@ -99,7 +102,7 @@ describe('accessAuthMiddleware', () => {
       '/protected',
       {},
       makeEnv({
-        DEV_BYPASS_AUTH: 'true' as Env['DEV_BYPASS_AUTH'],
+        DEV_BYPASS_AUTH: 'true',
         DEV_USER_EMAIL: 'other@example.com',
         ALLOWED_EMAILS: 'dev@example.com',
       }),

@@ -6,7 +6,7 @@ function makeEnv(userEmail = 'editor@example.com'): Env {
     ACCESS_TEAM_DOMAIN: '',
     ACCESS_AUD: '',
     ALLOWED_EMAILS: '',
-    DEV_BYPASS_AUTH: 'true' as Env['DEV_BYPASS_AUTH'],
+    DEV_BYPASS_AUTH: 'true',
     DEV_USER_EMAIL: userEmail,
     MICROCMS_TENANTS_JSON: JSON.stringify([
       {
@@ -39,7 +39,7 @@ function makeEnv(userEmail = 'editor@example.com'): Env {
       blog: 'blog-secret-key',
       'admin-only': 'admin-secret-key',
     }),
-  };
+  } as Env;
 }
 
 async function mcpRpc(
