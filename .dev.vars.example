@@ -1,0 +1,17 @@
+# Cloudflare Access (Required in production; set via Cloudflare Secrets)
+ACCESS_TEAM_DOMAIN=your-team.cloudflareaccess.com
+ACCESS_AUD=your-cloudflare-access-aud-tag
+
+# Optional comma-separated allowlist of authenticated user emails (empty allows any Access-authenticated user)
+ALLOWED_EMAILS=dev@example.com
+
+# Local development only (DO NOT set these in production Cloudflare Secrets)
+DEV_BYPASS_AUTH=true
+DEV_USER_EMAIL=dev@example.com
+
+# JSON array of TenantConfig objects (see src/config/tenants.ts)
+# endpoint mode: "read-only" | "draft-only" (default) | "publishable"
+MICROCMS_TENANTS_JSON='[{"id":"example-blog","label":"Example Blog","description":"Sample microCMS tenant","serviceDomain":"your-service-domain","allowedEndpoints":[{"endpoint":"news","description":"News (read-only)","mode":"read-only"},{"endpoint":"blogs","description":"Blog posts (draft-only)","mode":"draft-only"},{"endpoint":"notices","description":"Notices (publishable)","mode":"publishable"}],"allowedUsers":["dev@example.com"]}]'
+
+# JSON object mapping tenant id -> X-MICROCMS-API-KEY
+MICROCMS_API_KEYS_JSON='{"example-blog":"your-microcms-api-key"}'
